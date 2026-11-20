@@ -1,0 +1,82 @@
+import type { Section } from './types';
+
+export const cssSection: Section = {
+  id: 'css',
+  title: 'CSS',
+  tagline: 'Sayfanın görünüşü: renkler, boyutlar, boşluklar, düzen.',
+  lang: 'css',
+  file: 'style.css',
+  levels: [
+    {
+      id: 'css-1',
+      title: 'Renk ver',
+      intro: 'HTML hazır. Sen yazıların rengini değiştir.',
+      html: '<h1>Merhaba Uzay</h1>\n<p>Renkler kodla gelir.</p>',
+      lines: [
+        { code: 'h1 {', falls: false, explain: 'Seçici: bu kurallar sayfadaki tüm <h1> başlıklarına uygulanır.' },
+        { code: 'color: magenta;', indent: 1, falls: true, explain: 'color yazının rengini değiştirir. Her kural noktalı virgülle biter.' },
+        { code: '}', falls: false, explain: 'Süslü parantez kural bloğunu kapatır.' },
+        { code: 'p {', falls: false, explain: 'Şimdi tüm <p> paragraflarını seçiyoruz.' },
+        { code: 'color: darkgreen;', indent: 1, falls: true, explain: 'Renkleri İngilizce adlarıyla yazabilirsin: darkgreen koyu yeşil.' },
+        { code: '}', falls: false, explain: 'Bloğu kapatır.' },
+      ],
+    },
+    {
+      id: 'css-2',
+      title: 'Boyut ve hizalama',
+      intro: 'Yazıları büyüt, küçült ve ortala.',
+      html: '<h1>Gezegen Raporu</h1>\n<p>Mars, Güneş\'e en yakın dördüncü gezegendir.</p>',
+      lines: [
+        { code: 'h1 {', falls: false, explain: 'Başlığı seçer.' },
+        { code: 'font-size: 48px;', indent: 1, falls: true, explain: 'font-size yazının boyutunu ayarlar; px piksel demektir.' },
+        { code: 'text-align: center;', indent: 1, falls: true, explain: 'text-align: center yazıyı yatayda ortalar.' },
+        { code: '}', falls: false, explain: 'Bloğu kapatır.' },
+        { code: 'p {', falls: false, explain: 'Paragrafı seçer.' },
+        { code: 'font-size: 20px;', indent: 1, falls: true, explain: 'Paragrafı biraz büyütür.' },
+        { code: '}', falls: false, explain: 'Bloğu kapatır.' },
+      ],
+    },
+    {
+      id: 'css-3',
+      title: 'Arka plan ve boşluk',
+      intro: 'Bir kutuya arka plan rengi ve iç boşluk ver.',
+      html: '<div class="kutu">\n  <h2>Roket Hangarı</h2>\n  <p>Tüm sistemler hazır.</p>\n</div>',
+      lines: [
+        { code: '.kutu {', falls: false, explain: 'Nokta ile başlayan seçici, class="kutu" olan öğeyi seçer.' },
+        { code: 'background: black;', indent: 1, falls: true, explain: 'background kutunun arka plan rengini verir.' },
+        { code: 'color: white;', indent: 1, falls: true, explain: 'Siyah zeminde okunsun diye yazıyı beyaz yapar.' },
+        { code: 'padding: 24px;', indent: 1, falls: true, explain: 'padding, içerik ile kutunun kenarı arasına iç boşluk koyar.' },
+        { code: '}', falls: false, explain: 'Bloğu kapatır.' },
+      ],
+    },
+    {
+      id: 'css-4',
+      title: 'Kenarlık ve köşe',
+      intro: 'Kutuyu bir karta çevir: kenarlık, yuvarlak köşe, sabit genişlik.',
+      html: '<div class="kart">\n  <h2>Kaptan Ada</h2>\n  <p>Mars ekibinin lideri.</p>\n</div>',
+      lines: [
+        { code: '.kart {', falls: false, explain: 'class="kart" olan kutuyu seçer.' },
+        { code: 'border: 3px solid purple;', indent: 1, falls: true, explain: 'border kenarlık çizer: kalınlık, çizgi tipi ve renk.' },
+        { code: 'border-radius: 16px;', indent: 1, falls: true, explain: 'border-radius köşeleri yuvarlatır.' },
+        { code: 'padding: 16px;', indent: 1, falls: true, explain: 'Kenarlık ile yazı arasına boşluk koyar.' },
+        { code: 'width: 240px;', indent: 1, falls: true, explain: 'width kutunun genişliğini sabitler.' },
+        { code: '}', falls: false, explain: 'Bloğu kapatır.' },
+      ],
+    },
+    {
+      id: 'css-5',
+      title: 'Yan yana diz',
+      intro: 'flex ile kutuları alt alta değil, yan yana diz.',
+      html: '<div class="filo">\n  <div class="gemi">Alfa</div>\n  <div class="gemi">Beta</div>\n  <div class="gemi">Gama</div>\n</div>',
+      lines: [
+        { code: '.filo {', falls: false, explain: 'Gemileri içine alan dış kutuyu seçer.' },
+        { code: 'display: flex;', indent: 1, falls: true, explain: 'display: flex içindeki kutuları yan yana dizer.' },
+        { code: 'gap: 12px;', indent: 1, falls: true, explain: 'gap kutuların arasına boşluk koyar.' },
+        { code: '}', falls: false, explain: 'Bloğu kapatır.' },
+        { code: '.gemi {', falls: false, explain: 'Her bir gemi kutusunu seçer.' },
+        { code: 'background: gold;', indent: 1, falls: true, explain: 'Gemilere altın sarısı bir zemin verir.' },
+        { code: '}', falls: false, explain: 'Bloğu kapatır.' },
+      ],
+    },
+  ],
+};

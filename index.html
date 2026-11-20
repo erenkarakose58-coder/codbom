@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>codbom — Kodu yazarak öğren</title>
+    <meta
+      name="description"
+      content="Düşen kod satırlarını yazarak vur, programını adım adım kur. HTML, CSS ve JavaScript'i oynayarak öğren."
+    />
+    <meta name="theme-color" content="#0b0618" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="mode-menu">
+    <div id="app">
+      <canvas id="game" aria-label="codbom oyun alanı"></canvas>
+
+      <div id="hud" hidden>
+        <div class="hud-top">
+          <div class="hud-level">
+            <span class="chip" id="hud-section">HTML</span>
+            <b id="hud-title"></b>
+            <span class="hud-lines" id="hud-lines"></span>
+          </div>
+          <div class="hud-actions">
+            <button class="icon-btn" id="btn-sound" type="button" aria-label="Sesi aç/kapat" title="Ses"></button>
+            <button class="icon-btn" id="btn-pause" type="button" aria-label="Duraklat" title="Duraklat (Esc)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="hud-rail">
+          <div class="stat"><b id="hud-score">0</b><span>Puan</span></div>
+          <div class="stat"><b id="hud-wpm">0</b><span>WPM</span></div>
+          <div class="stat"><b id="hud-acc">100%</b><span>Doğruluk</span></div>
+          <div class="stat"><div class="hull" id="hud-hull"></div><span>Gövde</span></div>
+        </div>
+      </div>
+
+      <section id="panel" hidden aria-label="Editör ve çıktı">
+        <div class="panel-col panel-editor">
+          <div class="panel-tabs" id="editor-tabs"></div>
+          <div class="code" id="code"></div>
+        </div>
+        <div class="panel-col panel-output">
+          <div class="panel-tabs"><span class="tab active">Çıktı</span></div>
+          <div class="output" id="output"></div>
+        </div>
+        <div class="hint" id="hint"></div>
+      </section>
+
+      <div id="screen"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
